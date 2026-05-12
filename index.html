@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dreamy Little Bakery</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&amp;family=Playfair+Display:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+html, body { height: 100%; margin: 0; }
+* { box-sizing: border-box; }
+.font-hand { font-family: 'Patrick Hand', cursive; }
+.font-elegant { font-family: 'Playfair Display', serif; }
+
+@keyframes float { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-12px) rotate(3deg)} }
+@keyframes floatSlow { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+@keyframes sparkle { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.7)} }
+@keyframes wiggle { 0%,100%{transform:rotate(-3deg)} 50%{transform:rotate(3deg)} }
+
+.float { animation: float 4s ease-in-out infinite; }
+.float-slow { animation: floatSlow 5s ease-in-out infinite; }
+.sparkle-anim { animation: sparkle 2s ease-in-out infinite; }
+.wiggle { animation: wiggle 3s ease-in-out infinite; }
+
+.sticker { position: absolute; pointer-events: none; user-select: none; font-size: 2rem; }
+.cloud { position: absolute; opacity: 0.3; font-size: 4rem; pointer-events: none; }
+
+.card-hover { transition: transform 0.3s, box-shadow 0.3s; }
+.card-hover:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 12px 30px rgba(255,182,193,0.4); }
+
+.btn-kawaii {
+  background: linear-gradient(135deg, #FFB6C1, #FFD1DC);
+  border: 2px solid #fff;
+  border-radius: 50px;
+  padding: 12px 28px;
+  color: #8B4060;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(255,182,193,0.5);
+}
+.btn-kawaii:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(255,182,193,0.7); }
+
+.gradient-hero { background: linear-gradient(180deg, #FFF0F5 0%, #FDE8F0 30%, #F0E6FF 70%, #E8F4FD 100%); }
+.gradient-menu { background: linear-gradient(180deg, #FFF8FC 0%, #F5F0FF 50%, #FFF0F5 100%); }
+.gradient-gallery { background: linear-gradient(180deg, #F0E6FF 0%, #E8F4FD 50%, #FFF0F5 100%); }
+</style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full overflow-auto">
+  <div id="app" class="w-full min-h-full">
+   <!-- Floating Nav -->
+   <nav class="sticky top-0 z-50 backdrop-blur-md bg-white/70 border-b border-pink-100 px-6 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+     <span class="text-2xl">🧁</span> <span id="nav-name" class="font-elegant text-xl font-bold text-pink-600">Dreamy Little Bakery</span>
+    </div>
+    <div class="hidden md:flex gap-6 font-hand text-lg text-pink-500">
+     <a href="#menu" class="hover:text-pink-700 transition">Menu</a> <a href="#gallery" class="hover:text-pink-700 transition">Gallery</a> <a href="#reviews" class="hover:text-pink-700 transition">Reviews</a> <a href="#contact" class="hover:text-pink-700 transition">Contact</a>
+    </div><span class="text-xl">🎀</span>
+   </nav><!-- Hero Section with Strawberry Cake -->
+   <section class="gradient-hero relative overflow-hidden py-12 md:py-20 px-4 md:px-6 min-h-screen flex flex-col items-center justify-center"><!-- Floating decorative stickers --> <span class="sticker float" style="top:5%;left:3%;font-size:2.5rem">💖</span> <span class="sticker sparkle-anim" style="top:8%;right:5%;font-size:2rem">✨</span> <span class="sticker float-slow" style="top:15%;left:8%;font-size:2.5rem">🎀</span> <span class="sticker float" style="top:12%;right:8%;font-size:2rem">🌸</span> <span class="sticker sparkle-anim" style="top:25%;right:3%;font-size:2rem">💫</span> <span class="sticker float-slow" style="bottom:20%;left:5%;font-size:2.5rem">🧸</span> <span class="sticker float" style="bottom:15%;right:6%;font-size:2rem">🎀</span> <span class="sticker wiggle" style="bottom:25%;left:10%;font-size:2.5rem">🍓</span> <span class="sticker float-slow" style="top:30%;left:2%;font-size:2rem">🫧</span> <span class="sticker sparkle-anim" style="bottom:30%;right:4%;font-size:2rem">⭐</span> <!-- Floating clouds --> <span class="cloud float-slow" style="top:3%;left:15%">☁️</span> <span class="cloud float" style="top:10%;right:12%">☁️</span> <span class="cloud float-slow" style="bottom:10%;left:20%">☁️</span> <!-- Main content container -->
+    <div class="relative z-10 w-full max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8 md:gap-12"><!-- Left: Text content -->
+     <div class="w-full md:w-1/2 text-center md:text-left">
+      <p class="font-hand text-pink-400 text-lg md:text-2xl mb-2 animate-pulse">~ welcome to ~</p>
+      <h1 id="hero-title" class="font-elegant text-4xl md:text-6xl font-bold text-pink-700 mb-4 drop-shadow-md leading-tight">Dreamy Little Bakery</h1>
+      <p id="hero-tagline" class="font-hand text-2xl md:text-3xl text-purple-500 mb-6 font-semibold">Freshly baked happiness every day ✨🍓</p>
+      <p class="font-hand text-purple-400 text-lg md:text-xl mb-8">~ where sweetness meets dreams ~</p><button class="btn-kawaii text-lg md:text-xl px-8 py-4" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})"> 🧁 View Our Menu </button>
+     </div>
+       </g> <!-- Sprinkles/sparkles --> <g class="sparkle-anim" style="animation-delay:0.2s">
+        <circle cx="80" cy="130" r="3" fill="#FFD700" />
+        <circle cx="220" cy="150" r="3" fill="#FFD700" />
+        <circle cx="100" cy="90" r="2" fill="#FFD700" />
+        <circle cx="200" cy="110" r="2" fill="#FFD700" />
+       </g>
+      </svg><!-- Floating hearts around cake --> <span class="absolute top-12 left-0 text-3xl sparkle-anim">💖</span> <span class="absolute top-20 right-0 text-2xl float">💕</span> <span class="absolute bottom-20 left-8 text-3xl float-slow">💕</span> <span class="absolute bottom-32 right-8 text-2xl sparkle-anim" style="animation-delay:0.5s">💖</span>
+     </div>
+    </div><!-- Bottom decorative row -->
+    <div class="relative z-5 flex justify-center gap-3 md:gap-6 mt-12 md:mt-16 flex-wrap text-3xl md:text-4xl"><span class="float">🧁</span> <span class="float-slow" style="animation-delay:0.3s">🍓</span> <span class="float">🎀</span> <span class="float-slow" style="animation-delay:0.6s">🫧</span> <span class="float">✨</span> <span class="float-slow" style="animation-delay:0.9s">🧸</span>
+    </div>
+   </section>
+   <section class="gradient-hero relative overflow-hidden py-20 px-6 text-center">
+    <span class="sticker float" style="top:10%;left:5%">🧸</span> <span class="sticker float-slow" style="top:15%;right:8%">🍓</span> <span class="sticker float" style="top:60%;left:3%">🍪</span> <span class="sticker float-slow" style="bottom:10%;right:5%">🥐</span> <span class="sticker sparkle-anim" style="top:5%;left:45%">✨</span> <span class="sticker sparkle-anim" style="top:30%;right:15%">💖</span> <span class="sticker wiggle" style="bottom:15%;left:12%">🎀</span> <span class="sticker float" style="top:40%;right:3%">🍰</span> <span class="cloud float-slow" style="top:5%;left:20%">☁️</span> <span class="cloud float" style="top:8%;right:25%">☁️</span>
+    <div class="relative z-10 max-w-2xl mx-auto">
+     <p class="font-hand text-pink-400 text-xl mb-2">~ welcome to ~</p>
+     <h1 id="hero-title" class="font-elegant text-5xl md:text-6xl font-bold text-pink-700 mb-4 drop-shadow-sm">Dreamy Little Bakery</h1>
+     <p id="hero-tagline" class="font-hand text-2xl text-purple-400 mb-8">Where every bite is a sweet dream~ 🍰✨</p><button class="btn-kawaii" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})"> 🧁 View Our Menu </button>
+    </div><!-- Decorative dessert row -->
+    <div class="flex justify-center gap-4 mt-12 text-4xl flex-wrap">
+     <span class="float">🧁</span> <span class="float-slow">🍩</span> <span class="float">🍰</span> <span class="float-slow">🍮</span> <span class="float">🫐</span> <span class="float-slow">🍡</span> <span class="float">🥧</span>
+    </div>
+   </section><!-- Featured Desserts -->
+   <section class="bg-white py-16 px-6 relative">
+    <span class="sticker sparkle-anim" style="top:5%;right:10%">⭐</span> <span class="sticker float" style="top:10%;left:5%">🍒</span>
+    <h2 class="font-elegant text-3xl md:text-4xl text-center text-pink-600 font-bold mb-2">Featured Sweeties</h2>
+    <p class="font-hand text-center text-purple-400 text-lg mb-10">~ our most loved treats ~ 💕</p>
+    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+     <div class="card-hover bg-gradient-to-b from-pink-50 to-white rounded-3xl p-6 text-center border-2 border-pink-100 shadow-lg shadow-pink-100/50">
+      <div class="text-5xl mb-4">
+       🧁
+      </div>
+      <h3 class="font-elegant text-xl font-bold text-pink-700">Strawberry Dream Cupcake</h3>
+      <p class="font-hand text-purple-400 mt-2">Fluffy vanilla sponge with strawberry buttercream &amp; edible sparkles ✨</p>
+      <p class="font-hand text-pink-500 text-lg mt-3">₹300</p>
+     </div>
+     <div class="card-hover bg-gradient-to-b from-purple-50 to-white rounded-3xl p-6 text-center border-2 border-purple-100 shadow-lg shadow-purple-100/50">
+      <div class="text-5xl mb-4">
+       🍰
+      </div>
+      <h3 class="font-elegant text-xl font-bold text-purple-700">Lavender Cloud Cake</h3>
+      <p class="font-hand text-pink-400 mt-2">Delicate lavender cake with whipped cream clouds &amp; blueberries 🫐</p>
+      <p class="font-hand text-purple-500 text-lg mt-3">₹300</p>
+     </div>
+     <div class="card-hover bg-gradient-to-b from-blue-50 to-white rounded-3xl p-6 text-center border-2 border-blue-100 shadow-lg shadow-blue-100/50">
+      <div class="text-5xl mb-4">
+       🥐
+      </div>
+      <h3 class="font-elegant text-xl font-bold text-blue-700">Honey Bear Croissant</h3>
+      <p class="font-hand text-pink-400 mt-2">Buttery croissant drizzled with honey &amp; shaped like a teddy bear 🧸</p>
+      <p class="font-hand text-blue-500 text-lg mt-3">₹200</p>
+     </div>
+    </div>
+   </section><!-- Menu -->
+   <section id="menu" class="gradient-menu py-16 px-6 relative">
+    <span class="sticker float" style="top:5%;left:8%">🍓</span> <span class="sticker wiggle" style="top:10%;right:6%">🎀</span> <span class="sticker float-slow" style="bottom:10%;left:5%">🥛</span>
+    <h2 id="menu-title" class="font-elegant text-3xl md:text-4xl text-center text-pink-600 font-bold mb-2">Our Sweet Menu</h2>
+    <p class="font-hand text-center text-purple-400 text-lg mb-12">~ handmade with love ~ 🩷</p>
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Cupcakes Card -->
+     <div class="card-hover bg-gradient-to-br from-pink-100/60 to-pink-50/40 backdrop-blur-md rounded-3xl p-6 border-2 border-pink-200 shadow-lg shadow-pink-100/40 relative overflow-hidden">
+      <div class="absolute -top-8 -right-8 opacity-20 text-8xl">
+       🧁
+      </div>
+      <div class="relative z-10">
+       <div class="flex items-start justify-between mb-4">
+        <div>
+         <h4 class="font-elegant text-2xl font-bold text-pink-700 mb-1">Cupcakes</h4>
+         <p class="font-hand text-sm text-pink-500">Fluffy &amp; frosted</p>
+        </div>
+        <svg viewbox="0 0 80 80" class="w-16 h-16 float" style="animation-delay:0.2s"><!-- Cupcake case --> <path d="M 20 40 L 25 70 L 55 70 L 60 40 Z" fill="#D4A574" stroke="#A0735C" stroke-width="1.5" /> <!-- Frosting --> <path d="M 20 40 Q 20 20 40 10 Q 60 20 60 40 Q 55 35 40 33 Q 25 35 20 40" fill="#FFB6D9" stroke="#FF8CB9" stroke-width="1.5" /> <!-- Swirl detail --> <circle cx="40" cy="25" r="3" fill="#FFC0CB" opacity="0.7" /> <!-- Cherry --> <circle cx="40" cy="15" r="4" fill="#E63946" />
+        </svg>
+       </div>
+       <p class="font-hand text-purple-600 text-sm mb-4 leading-relaxed">Vanilla, Strawberry, Chocolate, Matcha</p>
+       <p class="font-elegant text-lg font-bold text-pink-600">₹100-200</p>
+      </div>
+     </div><!-- Cookies Card -->
+     <div class="card-hover bg-gradient-to-br from-yellow-100/60 to-yellow-50/40 backdrop-blur-md rounded-3xl p-6 border-2 border-yellow-200 shadow-lg shadow-yellow-100/40 relative overflow-hidden">
+      <div class="absolute -top-8 -right-8 opacity-20 text-8xl">
+       🍪
+      </div>
+      <div class="relative z-10">
+       <div class="flex items-start justify-between mb-4">
+        <div>
+         <h4 class="font-elegant text-2xl font-bold text-yellow-700 mb-1">Cookies</h4>
+         <p class="font-hand text-sm text-yellow-600">Crispy &amp; chewy</p>
+        </div>
+        <svg viewbox="0 0 80 80" class="w-16 h-16 wiggle" style="animation-delay:0.4s"><!-- Cookie --> <circle cx="40" cy="40" r="28" fill="#D4A574" stroke="#8B6F47" stroke-width="1.5" /> <!-- Chocolate chips --> <circle cx="30" cy="30" r="4" fill="#6B4423" /> <circle cx="48" cy="35" r="3.5" fill="#6B4423" /> <circle cx="40" cy="48" r="3.5" fill="#6B4423" /> <circle cx="52" cy="42" r="4" fill="#6B4423" /> <circle cx="35" cy="50" r="3" fill="#6B4423" />
+        </svg>
+       </div>
+       <p class="font-hand text-purple-600 text-sm mb-4 leading-relaxed">Sugar, Chocolate Chip, Matcha, Red Velvet</p>
+       <p class="font-elegant text-lg font-bold text-yellow-600">₹200-500</p>
+      </div>
+     </div>
+     
+     </div><!-- Croissants Card -->
+     <div class="card-hover bg-gradient-to-br from-amber-100/60 to-amber-50/40 backdrop-blur-md rounded-3xl p-6 border-2 border-amber-200 shadow-lg shadow-amber-100/40 relative overflow-hidden">
+      <div class="absolute -top-8 -right-8 opacity-20 text-8xl">
+       🥐
+      </div>
+      <div class="relative z-10">
+       <div class="flex items-start justify-between mb-4">
+        <div>
+         <h4 class="font-elegant text-2xl font-bold text-amber-700 mb-1">Croissants</h4>
+         <p class="font-hand text-sm text-amber-600">Buttery &amp; flaky</p>
+        </div>
+        <svg viewbox="0 0 80 80" class="w-16 h-16 wiggle" style="animation-delay:0.3s"><!-- Croissant curve --> <path d="M 40 20 Q 25 30 25 50 Q 25 65 40 70 Q 55 65 55 50 Q 55 30 40 20" fill="#D4A574" stroke="#A0735C" stroke-width="1.5" /> <!-- Layers --> <path d="M 38 25 Q 28 33 28 50" stroke="#E6B399" stroke-width="1.5" fill="none" /> <path d="M 42 25 Q 52 33 52 50" stroke="#E6B399" stroke-width="1.5" fill="none" />
+        </svg>
+       </div>
+       <p class="font-hand text-purple-600 text-sm mb-4 leading-relaxed">Butter, Almond, Chocolate, Honey Bear</p>
+       <p class="font-elegant text-lg font-bold text-amber-600">₹200-300</p>
+      </div>
+     </div><!-- Cakes Card -->
+     <div class="card-hover bg-gradient-to-br from-rose-100/60 to-rose-50/40 backdrop-blur-md rounded-3xl p-6 border-2 border-rose-200 shadow-lg shadow-rose-100/40 relative overflow-hidden">
+      <div class="absolute -top-8 -right-8 opacity-20 text-8xl">
+       🍰
+      </div>
+      <div class="relative z-10">
+       <div class="flex items-start justify-between mb-4">
+        <div>
+         <h4 class="font-elegant text-2xl font-bold text-rose-700 mb-1">Cakes</h4>
+         <p class="font-hand text-sm text-rose-600">Moist &amp; dreamy</p>
+        </div>
+        
+       </div>
+       <p class="font-hand text-purple-600 text-sm mb-4 leading-relaxed">Tiramisu</p>
+       <p class="font-elegant text-lg font-bold text-rose-600">₹200</p>
+       <p class="font-hand text-purple-600 text-sm mb-4 leading-relaxed">Choco sizzling brownie</p>
+       <p class="font-elegant text-lg font-bold text-rose-600">₹200</p>
+       <p class="font-hand text-purple-600 text-sm mb-4 leading-relaxed">Strawberry shortcake</p>
+       <p class="font-elegant text-lg font-bold text-rose-600">₹150</p>
+      </div>
+     </div><!-- Drinks Card -->
+     <div class="card-hover bg-gradient-to-br from-blue-100/60 to-blue-50/40 backdrop-blur-md rounded-3xl p-6 border-2 border-blue-200 shadow-lg shadow-blue-100/40 relative overflow-hidden">
+      <div class="absolute -top-8 -right-8 opacity-20 text-8xl">
+       🥛
+      </div>
+      <div class="relative z-10">
+       <div class="flex items-start justify-between mb-4">
+        <div>
+         <h4 class="font-elegant text-2xl font-bold text-blue-700 mb-1">Drinks</h4>
+         <p class="font-hand text-sm text-blue-600">Hot &amp; cold</p>
+        </div>
+        <svg viewbox="0 0 80 80" class="w-16 h-16 float-slow" style="animation-delay:0.7s"><!-- Glass --> <path d="M 25 25 L 28 60 Q 28 65 32 65 L 48 65 Q 52 65 52 60 L 55 25 Z" fill="#E8F4FD" stroke="#87CEEB" stroke-width="1.5" /> <!-- Milk level --> <path d="M 28 45 Q 28 48 32 48 L 48 48 Q 52 48 52 45 L 55 28 L 25 28 Z" fill="#F5DEB3" opacity="0.8" /> <!-- Whipped cream --> <path d="M 30 25 Q 32 15 40 12 Q 48 15 50 25" fill="#FFF0F5" stroke="#FFB6D9" stroke-width="1" /> <!-- Cherry on top --> <circle cx="40" cy="10" r="3" fill="#E63946" />
+        </svg>
+       </div>
+       <p class="font-hand text-purple-600 text-sm mb-4 leading-relaxed">Strawberry Milk, Matcha Latte, Hot Cocoa</p>
+       <p class="font-elegant text-lg font-bold text-blue-600">₹100-300</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Gallery -->
+   <section id="gallery" class="gradient-gallery py-16 px-6 relative">
+    <span class="sticker sparkle-anim" style="top:5%;left:15%">✨</span> <span class="sticker float" style="top:8%;right:10%">🍒</span>
+    <h2 class="font-elegant text-3xl md:text-4xl text-center text-purple-600 font-bold mb-2">Sweet Gallery</h2>
+    <p class="font-hand text-center text-pink-400 text-lg mb-10">~ peek inside our bakery ~ 📸</p>
+    <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4">
+     <div class="bg-gradient-to-br from-pink-100 to-pink-50 rounded-2xl aspect-square flex items-center justify-center text-5xl card-hover border-2 border-pink-200">
+      🧁
+     </div>
+     <div class="bg-gradient-to-br from-purple-100 to-purple-50 rounded-2xl aspect-square flex items-center justify-center text-5xl card-hover border-2 border-purple-200">
+      🍰
+     </div>
+     <div class="bg-gradient-to-br from-blue-100 to-blue-50 rounded-2xl aspect-square flex items-center justify-center text-5xl card-hover border-2 border-blue-200">
+      🥐
+     </div>
+     <div class="bg-gradient-to-br from-yellow-100 to-yellow-50 rounded-2xl aspect-square flex items-center justify-center text-5xl card-hover border-2 border-yellow-200">
+      🍪
+     </div>
+     <div class="bg-gradient-to-br from-green-100 to-green-50 rounded-2xl aspect-square flex items-center justify-center text-5xl card-hover border-2 border-green-200">
+      🍡
+     </div>
+     <div class="bg-gradient-to-br from-pink-100 to-rose-50 rounded-2xl aspect-square flex items-center justify-center text-5xl card-hover border-2 border-rose-200">
+      🍓
+     </div>
+     <div class="bg-gradient-to-br from-indigo-100 to-indigo-50 rounded-2xl aspect-square flex items-center justify-center text-5xl card-hover border-2 border-indigo-200">
+      🫧
+     </div>
+     <div class="bg-gradient-to-br from-orange-100 to-orange-50 rounded-2xl aspect-square flex items-center justify-center text-5xl card-hover border-2 border-orange-200">
+      🧸
+     </div>
+    </div>
+   
+   </section><!-- Contact -->
+   <section id="contact" class="gradient-hero py-16 px-6 relative">
+    <span class="sticker float" style="top:5%;left:8%">🧁</span> <span class="sticker sparkle-anim" style="top:10%;right:10%">✨</span>
+    <h2 class="font-elegant text-3xl md:text-4xl text-center text-pink-600 font-bold mb-2">Visit Us!</h2>
+    <p class="font-hand text-center text-purple-400 text-lg mb-10">~ we'd love to see you ~ 🩷</p>
+    <div class="max-w-md mx-auto bg-white/90 backdrop-blur rounded-3xl p-8 border-2 border-pink-100 shadow-lg shadow-pink-100/30">
+     <form onsubmit="event.preventDefault(); this.querySelector('.success-msg').classList.remove('hidden'); setTimeout(()=>this.reset(),2000);">
+      <div class="mb-4">
+       <label for="name" class="font-hand text-pink-600 block mb-1">Your Name 🌸</label> <input type="text" id="name" placeholder="e.g. Sakura" class="w-full rounded-xl border-2 border-pink-100 px-4 py-2 font-hand focus:border-pink-300 focus:outline-none transition">
+      </div>
+      <div class="mb-4">
+       <label for="email" class="font-hand text-pink-600 block mb-1">Email 💌</label> <input type="email" id="email" placeholder="hello@sweetdream.com" class="w-full rounded-xl border-2 border-pink-100 px-4 py-2 font-hand focus:border-pink-300 focus:outline-none transition">
+      </div>
+      <div class="mb-4">
+       <label for="message" class="font-hand text-pink-600 block mb-1">Message 💕</label> <textarea id="message" rows="3" placeholder="Tell us something sweet~" class="w-full rounded-xl border-2 border-pink-100 px-4 py-2 font-hand focus:border-pink-300 focus:outline-none transition resize-none"></textarea>
+      </div><button type="submit" class="btn-kawaii w-full">Send Love Letter 💌</button>
+      <p class="success-msg hidden font-hand text-center text-pink-500 mt-3">Message sent! Thank you cutie~ 🎀✨</p>
+     </form>
+     <div class="mt-6 text-center font-hand text-purple-400">
+      <p>📍 Chennai</p>
+      <p>🕐 Mon-Sat 9am - 7pm</p>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="bg-pink-50 py-8 px-6 text-center border-t border-pink-100">
+    <div class="flex justify-center gap-3 text-2xl mb-3">
+     <span class="wiggle">🧁</span><span class="float-slow">🍓</span><span class="wiggle">🎀</span><span class="float-slow">🍰</span><span class="wiggle">✨</span>
+    </div>
+    <p class="font-elegant text-pink-600 font-bold" id="footer-name">Dreamy Little Bakery</p>
+    <p class="font-hand text-purple-400 text-sm mt-1">Made with love &amp; sprinkles 💕</p>
+   </footer>
+  </div>
+  <script>
+const defaultConfig = {
+  bakery_name: "Dreamy Little Bakery",
+  hero_tagline: "Where every bite is a sweet dream~ 🍰✨",
+  menu_title: "Our Sweet Menu",
+  background_color: "#FFF0F5",
+  surface_color: "#FFFFFF",
+  text_color: "#8B4060",
+  primary_action_color: "#FFB6C1",
+  secondary_action_color: "#C9A0DC"
+};
+
+window.elementSdk.init({
+  defaultConfig,
+  onConfigChange: async (config) => {
+    const name = config.bakery_name || defaultConfig.bakery_name;
+    const tagline = config.hero_tagline || defaultConfig.hero_tagline;
+    const menuTitle = config.menu_title || defaultConfig.menu_title;
+    const bg = config.background_color || defaultConfig.background_color;
+    const surface = config.surface_color || defaultConfig.surface_color;
+    const text = config.text_color || defaultConfig.text_color;
+    const primary = config.primary_action_color || defaultConfig.primary_action_color;
+    const secondary = config.secondary_action_color || defaultConfig.secondary_action_color;
+
+    document.getElementById('nav-name').textContent = name;
+    document.getElementById('hero-title').textContent = name;
+    document.getElementById('footer-name').textContent = name;
+    document.getElementById('hero-tagline').textContent = tagline;
+    document.getElementById('menu-title').textContent = menuTitle;
+
+    document.body.style.setProperty('--bg', bg);
+    document.body.style.setProperty('--surface', surface);
+    document.body.style.setProperty('--text', text);
+    document.body.style.setProperty('--primary', primary);
+    document.body.style.setProperty('--secondary', secondary);
+
+    document.querySelectorAll('.btn-kawaii').forEach(btn => {
+      btn.style.background = `linear-gradient(135deg, ${primary}, ${surface})`;
+      btn.style.color = text;
+    });
+
+    const font = config.font_family || defaultConfig.font_family;
+    if (font) {
+      document.querySelectorAll('.font-elegant').forEach(el => {
+        el.style.fontFamily = `${font}, Playfair Display, serif`;
+      });
+    }
+
+    const size = config.font_size || 16;
+    document.querySelectorAll('.font-elegant').forEach(el => {
+      if (el.tagName === 'H1') el.style.fontSize = `${size * 3}px`;
+      else if (el.tagName === 'H2') el.style.fontSize = `${size * 2}px`;
+    });
+  },
+  mapToCapabilities: (config) => ({
+    recolorables: [
+      { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+      { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+      { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+      { get: () => config.primary_action_color || defaultConfig.primary_action_color, set: (v) => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); } },
+      { get: () => config.secondary_action_color || defaultConfig.secondary_action_color, set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } }
+    ],
+    borderables: [],
+    fontEditable: {
+      get: () => config.font_family || 'Playfair Display',
+      set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+    },
+    fontSizeable: {
+      get: () => config.font_size || 16,
+      set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+    }
+  }),
+  mapToEditPanelValues: (config) => new Map([
+    ["bakery_name", config.bakery_name || defaultConfig.bakery_name],
+    ["hero_tagline", config.hero_tagline || defaultConfig.hero_tagline],
+    ["menu_title", config.menu_title || defaultConfig.menu_title]
+  ])
+});
+
+lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9fa88414755206a4',t:'MTc3ODU3OTM5My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
